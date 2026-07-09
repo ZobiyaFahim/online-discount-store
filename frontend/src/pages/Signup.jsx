@@ -16,23 +16,37 @@ const Signup = ({ onNavigateToLogin }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setMessage(''); // Purana message clear karne ke liye
+    
+        console.log("Sending data to backend:", formData); // Terminal check karne ke liye
+    
         try {
-            // Humare backend signup route pr data bhej rahay hain
             const response = await axios.post('http://localhost:5000/api/auth/signup', {
                 name: formData.name,
                 email: formData.email,
                 password: formData.password
-                // Note: Agar contact store karna ho to user model me add kar sakte hain, abhi validation ke liye use ho rha h
             });
             
-            setMessage(response.data.message);
-            alert("Account Created Successfully! Now loading login page.");
-            onNavigateToLogin(); // Account banne ke baad login pr le jayega
+            console.log("Backend Response:", response.data);
+            alert("Account Created Successfully!");
+            onNavigateToLogin(); 
         } catch (error) {
-            setMessage(error.response?.data?.message || "Signup failed!");
+            console.error("Signup Full Error Object:", error);
+            
+            // Exact error message nikalne ke liye condition
+            if (error.response) {
+                // Server ne response diya lekin status code 400 ya 500 hai
+                setMessage("Signup failed: " + (error.response.data.message || "Server Error"));
+            } else if (error.request) {
+                // Request chali gayi lekin server se koi response nahi aaya (Backend band lag rha h)
+                setMessage("Signup failed: Cannot connect to backend server. Make sure port 5000 is running.");
+            } else {
+                // Kisi aur wajah se error aaya
+                setMessage("Signup failed: " + error.message);
+            }
         }
     };
-
+    
     return (
         <div style={styles.container}>
             {/* Header Section */}
