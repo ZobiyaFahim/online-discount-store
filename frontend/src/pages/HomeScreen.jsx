@@ -9,10 +9,10 @@ const HomeScreen = ({ onNavigateToCart, onNavigateToAccount }) => {
 
     // 1. Static Categories Images Layout Data (🔴 Jaisa aapki image me h)
     const categoriesList = [
-        { name: 'Grocery', img: 'image1.png' },
-        { name: 'Vegetables', img: 'https://unsplash.com' },
-        { name: 'Fruits', img: 'https://unsplash.com' },
-        { name: 'Masala', img: 'https://unsplash.com' }
+        { name: 'Grocery', img: '/image1.png' },
+        { name: 'Vegetables', img: '/image2.png' },
+        { name: 'Fruits', img: '/image3.png' },
+        { name: 'Masala', img: '/image4.jpg' }
     ];
 
     // 2. Fallback Products (🔴 Jab tak aap Admin panel se add nahi kartin, ye image wale items show honge)
@@ -24,7 +24,7 @@ const HomeScreen = ({ onNavigateToCart, onNavigateToAccount }) => {
             unitPrice: 800,
             unitName: 'Kg',
             category: 'Meat',
-            image: 'https://unsplash.com'
+            image: '/meat.png'
         },
         {
             _id: 'd2',
@@ -33,7 +33,25 @@ const HomeScreen = ({ onNavigateToCart, onNavigateToAccount }) => {
             unitPrice: 450,
             unitName: 'Kg',
             category: 'Masala',
-            image: 'https://unsplash.com'
+            image: '/fish.png'
+        },
+        {
+            _id: 'd3',
+            name: 'beef',
+            description: 'This is product description\nThis is abc product description',
+            unitPrice: 450,
+            unitName: 'Kg',
+            category: 'Masala',
+            image: '/beef.png'
+        },
+        {
+            _id: 'd4',
+            name: 'chiken',
+            description: 'This is product description\nThis is abc product description',
+            unitPrice: 450,
+            unitName: 'Kg',
+            category: 'Masala',
+            image: '/chicken.jpg'
         }
     ];
 
